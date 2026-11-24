@@ -1,5 +1,4 @@
-﻿using System.Text.RegularExpressions;
-using System.Net.Mail;
+﻿using System.Net.Mail;
 using Ticketing.Domain.Common;
 using Ticketing.Domain.Enums;
 
