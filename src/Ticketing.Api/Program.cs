@@ -1,5 +1,8 @@
 using Microsoft.EntityFrameworkCore;
+using Ticketing.Application.Abstractions;
+using Ticketing.Application.Events;
 using Ticketing.Infrastructure.Persistence;
+using Ticketing.Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +15,11 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
+
+builder.Services.AddScoped<IEventRepository, EventRepository>();
+builder.Services.AddScoped<IEventService, EventService>();
+builder.Services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<AppDbContext>());
+
 
 var app = builder.Build();
 

@@ -16,8 +16,7 @@ namespace Ticketing.Domain.Entities
 
         public Event(string name, DateTime startAt)
         {
-            if (string.IsNullOrWhiteSpace(name)) throw new DomainException("The event name is required.");
-            if (startAt <= DateTime.UtcNow) throw new DomainException("The event date must be in the future.");
+            DataValidation(name, startAt);
             
             Name = name.Trim();
             StartAt = startAt;
@@ -46,6 +45,21 @@ namespace Ticketing.Domain.Entities
                 throw new DomainException("A zone with that name alredy exist in ths event.");
             _zones.Add(zone);
             return zone;
+        }
+
+        public void UpdateDetails(string name, DateTime startAt)
+        {
+            DataValidation(name, startAt);
+            if (Status == EventStatus.Cancelled) throw new DomainException("Cancelled events cannot be modified.");
+
+            Name = name.Trim();
+            StartAt = startAt;
+        }
+
+        private static void DataValidation(string name, DateTime startAt)
+        {
+            if (string.IsNullOrWhiteSpace(name)) throw new DomainException("The event name is required.");
+            if (startAt <= DateTime.UtcNow) throw new DomainException("The event date must be in the future.");
         }
     }
 }
